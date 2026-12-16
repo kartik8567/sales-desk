@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{appName}}">
+  <meta name="color-scheme" content="light">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2f2f7">
+  <title>{{appName}} | {{shortName}}</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/brand.css?v={{fingerprint}}">
+  <script src="/brand.js?v={{fingerprint}}"></script>
+</head>
+<body>
+  <div id="topbar" aria-hidden="true"></div>
+  <div class="slow" id="slow" hidden role="status" aria-live="polite"><i></i><span>Still loading…</span></div>
+  <!-- Login -->
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <img src="{{logo}}" alt="{{name}}" class="login-logo">
+      <h1>{{appName}}</h1>
+      <p class="muted">{{tagline}}</p>
+      <label class="field">
+        <span>Username</span>
+        <input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Log in</button>
+      <p class="form-error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <aside class="side">
+      <a class="brand" href="#home"><img src="{{mark}}" alt="{{name}}"><span>{{appName}}</span></a>
+      <nav id="nav" aria-label="Main"></nav>
+      <div class="side-foot">
+        <span id="who"></span>
+        <button type="button" class="link" id="logout">Log out</button>
+      </div>
+    </aside>
+
+    <div class="body">
+      <header class="top">
+        <h2 class="nav-title" id="nav-title" aria-hidden="true"></h2>
+        <div class="search">
+          <span class="search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></span>
+          <input type="search" id="gsearch" placeholder="Search any lead: name, phone or ID" autocomplete="off" aria-label="Search leads">
+          <button type="button" class="search-cancel" data-search-cancel>Cancel</button>
+          <div id="gresults" class="results" hidden></div>
+        </div>
+        <span class="saving" id="saving" hidden role="status"><i></i><span>Saving…</span></span>
+        <button type="button" class="bell" id="bell" hidden title="Call-backs due now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg><span id="bell-n">0</span><span class="sr">call-backs due</span></button>
+        <span class="muted small" id="updated"></span>
+        <button type="button" class="icon-btn search-btn" data-search-open aria-label="Search leads"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></button>
+        <button type="button" class="icon-btn" id="refresh" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/></svg></button>
+      </header>
+      <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/></svg></div>
+      <div class="banner banner-warn" id="practice" hidden><b>Practice mode.</b> Try everything. Saving does not change the CRM yet.</div>
+      <div class="banner banner-bad" id="load-error" hidden role="alert"></div>
+      <div class="banner banner-bad savebar" id="savebar" hidden role="alert"></div>
+      <main id="main" tabindex="-1">
+        <div class="skel" aria-label="Loading your leads"><i class="skel-h"></i><i class="skel-card"></i><div class="skel-tiles"><i></i><i></i><i></i><i></i></div><div class="skel-list"><i></i><i></i><i></i><i></i></div></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal"></div>
+
+  <!-- "More" on a phone: the pages that do not fit in the tab bar -->
+  <div id="more" class="sheet-back" data-close-more hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="more-h">
+      <span class="grabber" aria-hidden="true"></span>
+      <div class="sheet-head"><h2 id="more-h">More</h2><button type="button" class="sheet-x" data-close-more aria-label="Close">Done</button></div>
+      <div class="sheet-list" id="more-list"></div>
+      <div class="sheet-list"><button type="button" class="sheet-row danger" id="logout2"><span class="sheet-ic ic-logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span><b>Log out</b><small id="more-who"></small></span></button></div>
+    </div>
+  </div>
+
+  <!-- Assistant -->
+  <button type="button" class="ask-fab" id="ask" hidden aria-controls="chat" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" transform="translate(0 2)"/></svg><span>Ask</span></button>
+  <aside id="chat" class="chat" hidden aria-label="Assistant">
+    <div class="chat-head"><div><b>Sales assistant</b><span class="muted small">Courses, fees, batches, objections, who to call</span></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="chat-close" aria-label="Close the assistant">Done</button></div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form"><textarea id="chat-q" rows="1" maxlength="600" placeholder="Ask a question…" aria-label="Your question"></textarea>
+      <button class="btn btn-primary" type="submit">Send</button></form>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
