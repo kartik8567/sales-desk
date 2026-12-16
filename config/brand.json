@@ -1,0 +1,336 @@
+{
+  "name": "Brightpath Academy",
+  "shortName": "Brightpath",
+  "appName": "Sales Desk",
+  "tagline": "Your leads, calls and follow-ups in one place.",
+  "website": "https://brightpath.example",
+  "supportEmail": "hello@brightpath.example",
+  "alertsFrom": "Brightpath Sales Desk <desk@brightpath.example>",
+  "address": "Brightpath Academy, 4th Floor, 12 Example Road, Bengaluru 560001",
+  "timezone": "Asia/Kolkata",
+  "tzLabel": "IST",
+  "locale": "en-IN",
+  "country": "India",
+  "phonePrefix": "+91",
+  "phonePlaceholder": "+91 98765 43210",
+  "cityPlaceholder": "e.g. Pune",
+  "currencySymbol": "₹",
+  "colors": {
+    "brand": "#e4572e",
+    "brandDark": "#c4441f",
+    "tint": "#d24d26",
+    "tintSoft": "#fdeee8",
+    "theme": "#101828",
+    "background": "#f6f7f9"
+  },
+  "logo": "/brand/logo.svg",
+  "mark": "/brand/mark.svg",
+  "shift": {
+    "start": [
+      13,
+      0
+    ],
+    "end": [
+      22,
+      0
+    ],
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "label": "Mon–Sat 1 PM–10 PM"
+  },
+  "links": {
+    "demo": "https://brightpath.example/book-a-call",
+    "classVideo": "https://brightpath.example/sample-class",
+    "seat": "https://brightpath.example/enrol/{course}?ref=desk",
+    "seatAbroad": "https://brightpath.example/enrol/{course}?ref=desk&currency=intl",
+    "unsubscribe": "https://brightpath.example/unsubscribe?e={email}",
+    "meeting": "https://meet.brightpath.example/advisor-room"
+  },
+  "facts": {
+    "since": "2017",
+    "learners": "12,000+",
+    "trustLine": "Brightpath Academy has been teaching live online since 2017 and has trained 12,000+ learners.",
+    "trustLineHi": "Brightpath Academy 2017 se live online padha raha hai aur 12,000+ learners train kar chuka hai.",
+    "trainerLine": "Classes are taught live by working engineers and certified trainers, each with 8+ years in industry.",
+    "trainerLineHi": "Classes live padhate hain working engineers aur certified trainers, sabke paas 8+ saal ka industry experience hai.",
+    "emiHint": "At checkout choose \"EMI\" and you'll see the plans your bank offers.",
+    "emiHintHi": "Checkout pe \"EMI\" choose karo, aapke bank ke plans dikh jayenge.",
+    "placementMonths": 6,
+    "nextBatches": "February 2027",
+    "classesStd": "Saturday and Sunday, 8 to 11 PM IST",
+    "classesStdHi": "Saturday aur Sunday, raat 8 se 11 baje (IST)",
+    "abroadTimes": "Classes are Saturday and Sunday 8 to 11 PM IST, which is 9:30 AM to 12:30 PM US Eastern, 2:30 to 5:30 PM UK and 6:30 to 9:30 PM UAE (winter times).",
+    "abroadTimesHi": "Classes Saturday aur Sunday 8 se 11 PM IST hoti hain, yaani US Eastern mein 9:30 AM se 12:30 PM, UK mein 2:30 se 5:30 PM aur UAE mein 6:30 se 9:30 PM (winter timings)."
+  },
+  "stages": [
+    "New",
+    "Contacted",
+    "Not reachable",
+    "Interested",
+    "Demo booked",
+    "Payment pending",
+    "Bought",
+    "Will not buy"
+  ],
+  "lostReasons": [
+    "Fee too high",
+    "No time",
+    "Joined another institute",
+    "Just exploring",
+    "Wants job only",
+    "Parents said no",
+    "Wrong number",
+    "Other"
+  ],
+  "grades": [
+    "Hot",
+    "Warm",
+    "Cold"
+  ],
+  "addTab": "WhatsApp Leads",
+  "beginnerCourse": "AIE",
+  "courses": [
+    {
+      "key": "AIE",
+      "tab": "Applied AI",
+      "name": "Applied AI Engineer",
+      "short": "Applied AI Engineer",
+      "priority": 5,
+      "score": 10,
+      "scoreLabel": "Applied AI Engineer: the flagship course",
+      "match": "applied ai|ai engineer|\\bgenai\\b",
+      "webinarTabs": [
+        "Webinar – AI"
+      ],
+      "weeks": 20,
+      "exams": "",
+      "projects": "8 portfolio projects and a capstone",
+      "placement": true,
+      "coding": "none",
+      "startsFrom": "Python basics",
+      "fee": {
+        "IN": "₹45,000",
+        "US": "US $549",
+        "EU": "€499"
+      },
+      "batch": "Saturday 6 February 2027",
+      "classes": "std",
+      "syllabus": "https://brightpath.example/syllabus/applied-ai-engineer.pdf",
+      "capstone": "https://brightpath.example/syllabus/applied-ai-engineer-projects.pdf",
+      "page": "https://brightpath.example/courses/applied-ai-engineer"
+    },
+    {
+      "key": "DS",
+      "tab": "Data Science",
+      "name": "Data Science Bootcamp",
+      "short": "Data Science",
+      "priority": 5,
+      "score": 8,
+      "scoreLabel": "Data Science Bootcamp",
+      "match": "data scien|machine learning|\\bml\\b",
+      "webinarTabs": [
+        "Webinar – Data"
+      ],
+      "weeks": 16,
+      "exams": "",
+      "projects": "6 real projects",
+      "placement": true,
+      "coding": "some",
+      "startsFrom": "",
+      "fee": {
+        "IN": "₹39,000",
+        "US": "US $479"
+      },
+      "batch": "Sunday 7 February 2027",
+      "classes": "std",
+      "syllabus": "https://brightpath.example/syllabus/data-science.pdf",
+      "capstone": "https://brightpath.example/syllabus/data-science-projects.pdf",
+      "page": "https://brightpath.example/courses/data-science"
+    },
+    {
+      "key": "DA",
+      "tab": "Data Analytics",
+      "name": "Data Analytics with Power BI",
+      "short": "Data Analytics",
+      "priority": 2,
+      "score": 0,
+      "scoreLabel": "",
+      "match": "data analy|power bi|excel",
+      "webinarTabs": [],
+      "weeks": 10,
+      "exams": "Microsoft PL-300",
+      "projects": "",
+      "placement": false,
+      "coding": "none",
+      "startsFrom": "",
+      "fee": {
+        "IN": "₹22,000"
+      },
+      "batch": "February 2027 (the exact day is not announced yet)",
+      "classes": "std",
+      "syllabus": "https://brightpath.example/syllabus/data-analytics.pdf",
+      "capstone": "",
+      "page": "https://brightpath.example/courses/data-analytics"
+    },
+    {
+      "key": "CLOUD",
+      "tab": "Cloud DevOps",
+      "name": "Cloud & DevOps Engineer",
+      "short": "Cloud & DevOps",
+      "priority": 2,
+      "score": 0,
+      "scoreLabel": "",
+      "match": "cloud|devops|\\baws\\b|azure",
+      "webinarTabs": [],
+      "weeks": 12,
+      "exams": "AWS Solutions Architect Associate",
+      "projects": "",
+      "placement": false,
+      "coding": "some",
+      "startsFrom": "",
+      "fee": {
+        "IN": "₹32,000"
+      },
+      "batch": "February 2027 (the exact day is not announced yet)",
+      "classes": "weekend",
+      "syllabus": "https://brightpath.example/syllabus/cloud-devops.pdf",
+      "capstone": "",
+      "page": "https://brightpath.example/courses/cloud-devops"
+    },
+    {
+      "key": "FS",
+      "tab": "Full Stack",
+      "name": "Full-Stack Web Developer",
+      "short": "Full-Stack",
+      "priority": 2,
+      "score": 0,
+      "scoreLabel": "",
+      "match": "full.?stack|web dev|react|mern",
+      "webinarTabs": [],
+      "weeks": 18,
+      "exams": "",
+      "projects": "5 deployed apps",
+      "placement": false,
+      "coding": "none",
+      "startsFrom": "HTML and JavaScript basics",
+      "fee": {
+        "IN": "₹35,000"
+      },
+      "batch": "February 2027 (the exact day is not announced yet)",
+      "classes": "std",
+      "syllabus": "https://brightpath.example/syllabus/full-stack.pdf",
+      "capstone": "",
+      "page": "https://brightpath.example/courses/full-stack"
+    },
+    {
+      "key": "UX",
+      "tab": "UI UX Design",
+      "name": "UI/UX Design",
+      "short": "UI/UX Design",
+      "priority": 2,
+      "score": 0,
+      "scoreLabel": "",
+      "match": "ui.?ux|design|figma",
+      "webinarTabs": [],
+      "weeks": 12,
+      "exams": "",
+      "projects": "a 3-case-study portfolio",
+      "placement": false,
+      "coding": "none",
+      "startsFrom": "",
+      "fee": {
+        "IN": "₹28,000"
+      },
+      "batch": "February 2027 (the exact day is not announced yet)",
+      "classes": "weekend",
+      "syllabus": "https://brightpath.example/syllabus/ui-ux.pdf",
+      "capstone": "",
+      "page": "https://brightpath.example/courses/ui-ux"
+    }
+  ],
+  "webinars": [
+    {
+      "courses": [
+        "AIE"
+      ],
+      "title": "From Developer to AI Engineer",
+      "url": "https://brightpath.example/webinars/ai-engineer",
+      "start": "2027-01-16T20:00:00+05:30",
+      "mins": 90,
+      "when": "Saturday 16 January, 8:00 PM IST",
+      "speaker": "a senior Brightpath trainer",
+      "local": {
+        "US": "9:30 AM US Eastern",
+        "UK": "2:30 PM UK time"
+      }
+    },
+    {
+      "courses": [
+        "DS"
+      ],
+      "title": "Your First Machine Learning Model",
+      "url": "https://brightpath.example/webinars/data-science",
+      "start": "2027-01-23T20:00:00+05:30",
+      "mins": 90,
+      "when": "Saturday 23 January, 8:00 PM IST",
+      "speaker": "",
+      "local": {
+        "US": "9:30 AM US Eastern",
+        "UK": "2:30 PM UK time"
+      }
+    }
+  ],
+  "offer": {
+    "label": "New Year price",
+    "labelHi": "New Year price",
+    "courses": [
+      "AIE",
+      "DS"
+    ],
+    "until": "2027-01-31T23:59:00+05:30"
+  },
+  "templates": [
+    {
+      "key": "missed",
+      "name": "Missed call",
+      "when": "Right after a call they did not pick up",
+      "text": "Hi {name}, {rep} here from *Brightpath Academy* 😊 I tried calling you but couldn't get through, so thought I'd drop a message instead.\n\nYou had enquired about our *{course}* course. When is a good time for a quick call?"
+    },
+    {
+      "key": "hello",
+      "name": "First hello",
+      "when": "New enquiry, before the first call",
+      "text": "Hi {name}, {rep} here from *Brightpath Academy* 😊 You had enquired about *{course}*. Are you working right now, or still studying?"
+    },
+    {
+      "key": "after",
+      "name": "After a call",
+      "when": "Same day, after you spoke",
+      "text": "Hi {name}, thank you for your time today! As promised, here is everything about *{course}*. Any question at all, just reply here. – {rep}"
+    },
+    {
+      "key": "check",
+      "name": "Follow-up check",
+      "when": "They asked for time to think",
+      "text": "Hi {name}, {rep} from Brightpath here. Just checking if you had a chance to look at the *{course}* details I sent. Happy to answer anything."
+    },
+    {
+      "key": "demo",
+      "name": "1:1 demo",
+      "when": "They want to see the course first",
+      "text": "Hi {name}, you can book a free 1:1 walkthrough of *{course}* here: https://brightpath.example/book-a-call – {rep}"
+    },
+    {
+      "key": "pay",
+      "name": "Payment help",
+      "when": "They started paying but did not finish",
+      "text": "Hi {name}, if you got stuck anywhere while paying for *{course}*, message me here and I'll help you finish it. – {rep}"
+    }
+  ]
+}
