@@ -1,0 +1,104 @@
+# One command: docker compose up --build
+# app http://localhost:8201 · Mailpit (all mail the app sends) http://localhost:8221 · MinIO console http://localhost:9202
+name: salesdesk
+
+x-env: &env
+  NODE_ENV: development
+  TZ: Asia/Kolkata
+  PORT: "8080"
+  APP_ORIGIN: http://localhost:8201
+  LOG_LEVEL: info
+  DATABASE_URL: postgres://salesdesk:salesdesk@postgres:5432/salesdesk
+  SESSION_SECRET: ${SESSION_SECRET:-dev-only-session-secret-change-me-0123456789}
+  COOKIE_SECURE: "false"
+  S3_ENDPOINT: http://minio:9000
+  S3_PUBLIC_ENDPOINT: http://localhost:9201
+  S3_BUCKET: sales-desk-recordings
+  S3_ACCESS_KEY_ID: salesdesk
+  S3_SECRET_ACCESS_KEY: salesdesk-dev-secret
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  MAIL_FROM: "Brightpath Sales Desk <desk@brightpath.example>"
+  ALERT_TO: manager@brightpath.example
+  REPORT_TO: manager@brightpath.example
+  WEBHOOK_SECRET: ${WEBHOOK_SECRET:-dev-webhook-secret}
+  # optional real integrations: leave empty to use the built-in mocks
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+  WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+  VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+  VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: salesdesk
+      POSTGRES_PASSWORD: salesdesk
+      POSTGRES_DB: salesdesk
+    ports: ["127.0.0.1:5641:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U salesdesk -d salesdesk"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z   # community build of MinIO (upstream no longer publishes images)
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: salesdesk
+      MINIO_ROOT_PASSWORD: salesdesk-dev-secret
+    ports: ["127.0.0.1:9201:9000", "127.0.0.1:9202:9001"]
+    volumes: [miniodata:/data]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8221:8025", "127.0.0.1:1121:1025"]
+
+  # migrations, bucket, demo data, dev push keys, first call list; then exits
+  setup:
+    build: .
+    image: salesdesk/app:local
+    command: ["node", "scripts/setup.js"]
+    healthcheck:
+      disable: true
+    environment: *env
+    depends_on:
+      postgres: { condition: service_healthy }
+      minio: { condition: service_healthy }
+    restart: "no"
+
+  app:
+    build: .
+    image: salesdesk/app:local
+    environment: *env
+    ports: ["127.0.0.1:8201:8080"]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+    restart: unless-stopped
+
+  worker:
+    build: .
+    image: salesdesk/app:local
+    command: ["node", "src/worker.js"]
+    environment:
+      <<: *env
+      WORKER_ID: worker-1
+    healthcheck:
+      disable: true
+    depends_on:
+      setup: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  miniodata:
